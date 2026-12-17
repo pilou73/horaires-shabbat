@@ -2,9 +2,9 @@ name: Update Shabbat Schedule
 
 on:
   schedule:
-    # Horaire de secours (UTC, hors heure pile) : jeudi 16:00 UTC = 18:00 hiver / 19:00 été en Israël.
+    # Horaire de secours (UTC, hors heure pile) : jeudi 16:17 UTC = 18:17 hiver / 19:17 été en Israël.
     # Le lancement principal à 19:00 heure d'Israël vient de cron-job.org (workflow_dispatch).
-    - cron: '0 16 * * 4'  # Tous les jeudis à 4:00 UTC
+    - cron: '17 16 * * 4'  # Tous les jeudis à 16:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -76,7 +76,7 @@ jobs:
             rm public/latest-schedule.jpg
           fi
           # Trouver et copier le fichier le plus récent
-          FILE_PATH=$(find output -type f -name "*.jpeg" -printf "%T@ %p\n" | sort -n | tail -1 | awk '{print $2}')
+          FILE_PATH=$(find output -type f -name "*.jpeg" -printf "%T@ %p\\n" | sort -n | tail -1 | awk '{print $2}')
           if [ -n "$FILE_PATH" ]; then
             echo "Fichier trouvé : $FILE_PATH"
             cp "$FILE_PATH" "output/latest-schedule.jpg"
